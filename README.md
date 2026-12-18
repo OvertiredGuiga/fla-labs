@@ -26,6 +26,8 @@ A lista de jogos não é a história completa do clube. Confira os detalhes dos 
 | [Libertadores](docs/libertadores-sample.md) | Final, 14 jogadores | Titulares, substituições, gol e amarelos registrados |
 | [Mundial](docs/world-cup-events.md) | 4 jogos, 24 jogadores | Titularidades, substituições, gols e cartões registrados |
 
+Veja [como ler jogos disputados (X/Y)](docs/participacoes.md), com o denominador de cada competição.
+
 Passes, assistências e chutes por jogador ainda não estão incluídos. O [relatório de cruzamento](docs/cross-checks.md) conserva valores divergentes sem tirar média nem tratar ausências como zero.
 
 ## Comece por aqui

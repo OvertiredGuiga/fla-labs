@@ -32,6 +32,16 @@ Perfis de [Arrascaeta no Sofascore](https://www.sofascore.com/pt/football/player
 
 **Não misturar fornecedores:** contra o Chelsea, a FIFA registrou Rossi com **23 passes completos em 28 tentativas**, enquanto a tabela do Sofascore mostrou **18 em 22**. Ambos exibem 82% arredondados, mas a mesma taxa não implica a mesma contagem. O trecho de texto indexado do 365Scores também juntou valores e rótulos adjacentes fora de ordem; não foi tratado como planilha. No esquema futuro, manter fonte, identificação de partida, definição da métrica, unidade, denominador e momento da captura.
 
+## Conferência manual dos perfis no 365Scores
+
+O caminho é **Flamengo → Elenco → perfil → Estatísticas**. A aba **Temporada** permite trocar de competição e abrir **Ver tudo**. Na aba **Carreira**, selecione o ano, confira se a linha é do Flamengo e compare **Participações** com **Escalações**. São números agregados, não eventos por jogo. A edição mais antiga pode não aparecer na aba Temporada: o [perfil do Pedro](https://www.365scores.com/pt-br/football/player/pedro-43663) mostrou o Mundial de Clubes em Carreira, ano 2025, Flamengo.
+
+- No [perfil de Samuel Lino](https://www.365scores.com/pt-br/football/player/samuel-lino-68901), o Brasileirão mostrou **37/38 participações**; a aba Carreira separou **37 participações** de **31 escalações**. A [matéria do provedor](https://www.365scores.com/pt-br/news/magazine/premio-brasileirao-cbf-selecao-campeonato-samuel-lino-craque/) situa as 37 participações em **2026**. Não é comparável com os 21 jogos de Lino na Série A de 2025 da base licenciada.
+- No [perfil de Dyogo Alves](https://www.365scores.com/pt-br/football/player/dyogo-alves-151048), a tela mostrava **0/11** em Libertadores e **0/2** em Copa do Brasil. O campo de pênaltis defendidos mostrava **0**; defesas e gols sofridos mostravam **–**. A fração é de participações. Um traço não é zero, e a ausência de um campo não implica ausência do evento.
+- Para um jogo específico, use a ficha da partida: formação, substituições, banco e **Jogadores não relacionados** são seções distintas. O total da temporada não diz se o atleta entrou em um jogo específico.
+
+Esses exemplos registram o que aparece na interface pública. Não são uma conferência do elenco inteiro, não foram importados no dataset e não estabelecem permissão de republicação.
+
 ## Revisão independente: Flamengo 3 × 1 Chelsea
 
 - **Assistências:** a [ficha FIFA, p. 4](https://fdp.fifa.org/assetspublic/ce233/r10554/pdf/FullTimeMatchReport-English.pdf#page=4) dá duas a Gonzalo Plata; a [cronologia do Sofascore](https://www.sofascore.com/pt/football/match/flamengo-chelsea/NsGuc) o credita nos gols aos 62′ e 83′.

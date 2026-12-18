@@ -221,6 +221,7 @@ def load_extra_player_stats(data: Path, matches: list[dict]) -> dict:
                         raise ValueError("partida de 2025 não conciliada")
                     fields = columns[5:] if is_league else columns[4:]
                     item = {field: (row[field] or "").strip() for field in fields}
+                    item["match_id"] = match["match_id"]
                     item["date"] = match["date"]
                     item["opponent"] = match["opponent"]
                     if is_league:
@@ -234,6 +235,33 @@ def load_extra_player_stats(data: Path, matches: list[dict]) -> dict:
                 except (KeyError, ValueError) as error:
                     raise ValueError(f"{path.name}, linha {number}: {error}") from error
         extras[name] = output
+
+    # Only these documented scopes have complete player appearances.
+    # Reconcile incoming CSVs to the known scope rather than treating any new
+    # competition, sparse upload, or source with lineups only as complete.
+    league_expected = {m["match_id"] for m in matches if m["season"] == "2025"
+                       and m["competition"] == "Brasileirão Série A"}
+    league_by_match = {}
+    for row in extras["brazil_player_sample"]:
+        league_by_match.setdefault(row["match_id"], []).append(row)
+    has_league_coverage = (
+        len(league_expected) == 38 and league_expected == set(league_by_match)
+        and all(sum(row["started"] == "1" for row in group) == 11
+                and all(row["started"] in {"0", "1"} for row in group)
+                and len({row["cbf_player_id"] for row in group}) == len(group)
+                for group in league_by_match.values())
+    )
+    final_rows = extras["libertadores_player_events_sample"]
+    final_ids = {row["match_id"] for row in final_rows}
+    has_final_coverage = (
+        final_ids == {"8f988b9eda2f30b01668"}
+        and len({row["player_id"] for row in final_rows if row["event_type"] == "starter"}) == 11
+        and len({row["player_id"] for row in final_rows if row["event_type"] == "substitution_in"}) == 3
+    )
+    extras["covered_player_matches"] = {
+        "br": sorted(league_expected) if has_league_coverage else [],
+        "lib": sorted(final_ids) if has_final_coverage else [],
+    }
     return extras
 
 
@@ -796,6 +824,15 @@ function cardValue(value) {
   if (covers('cards')) return statValue(value);
   return value ? nfmt.format(value)+' reg.' : '—';
 }
+const participationHelp = 'Jogos em que entrou (titular ou vindo do banco) sobre os jogos do Flamengo com cobertura individual no recorte. Não mede o período no elenco nem a disponibilidade do atleta.';
+const worldPlayerCoverage = new Set(tournament.filter(match =>
+  playerMeta[match.match_id]?.appearances === 'complete').map(match => match.match_id));
+function participationValue(rows, covered, enters = () => true) {
+  const played = new Set(rows.filter(row => covered.has(row.match_id) && enters(row)).map(row => row.match_id)).size;
+  // Rosters include documented entrants, not verified eligibility for other
+  // games. An absence of overlap is not a verified zero.
+  return played && covered.size ? nfmt.format(played)+'/'+nfmt.format(covered.size) : '—';
+}
 function statistic(label, value) {
   const item = node('div');
   item.append(node('dt',label),node('dd',value));
@@ -824,10 +861,12 @@ function renderPlayer() {
   card.append(identity);
   const totals = playerTotals(player.player_id);
   const stats = node('dl',undefined,'player-stats');
-  stats.append(statistic('Jogos',statValue(totals.apps)),statistic('Titular',statValue(totals.starts)),
+  stats.append(statistic('Jogos com entrada',
+    participationValue(playerRows.filter(row => row.player_id === player.player_id),worldPlayerCoverage)),
+    statistic('Titular',statValue(totals.starts)),
     statistic('Gols',statValue(totals.goals)),statistic('Amarelos',cardValue(totals.yellows)),
     statistic('Vermelhos',cardValue(totals.reds)));
-  card.append(stats);
+  card.append(stats,node('p',participationHelp,'panel-lead'));
   for (const match of tournament) {
     const app = playerRows.find(row => row.match_id === match.match_id && row.player_id === player.player_id);
     const events = eventRows.filter(row => row.match_id === match.match_id && row.player_id === player.player_id);
@@ -940,12 +979,14 @@ function renderExtra() {
   identity.append(avatar,text);
   const summary = node('dl',undefined,'player-stats');
   const card = el('extra-card');
-  card.replaceChildren(identity,summary);
+  const covered = new Set(playerData.covered_player_matches[currentExtra()] || []);
+  const caution = league ? '' : ' Amostra da final: o denominador não representa a campanha inteira.';
+  card.replaceChildren(identity,summary,node('p',participationHelp+caution,'panel-lead'));
   const table = el('extra-table');
   table.replaceChildren();
   if (league) {
     const sum = field => rows.reduce((total,row) => total+row[field],0);
-    summary.append(statistic('Jogos',nfmt.format(rows.length)),
+    summary.append(statistic('Jogos com entrada',participationValue(rows,covered)),
       statistic('Titular',nfmt.format(rows.filter(r => r.started === '1').length)),
       statistic('Minutos com acréscimos',nfmt.format(sum('on_field_minutes_including_stoppage'))),
       statistic('Gols',nfmt.format(sum('goals'))),statistic('Amarelos',nfmt.format(sum('yellow_cards'))),
@@ -960,8 +1001,9 @@ function renderExtra() {
     }
   } else {
     const happened = kind => rows.filter(r => r.event_type === kind).length;
-    summary.append(statistic('Partida','Final'),
-      statistic('Participação',happened('starter') ? 'Titular' : 'Entrou'),
+    summary.append(statistic('Jogos com entrada',participationValue(rows,covered,row =>
+      row.event_type === 'starter' || row.event_type === 'substitution_in')),
+      statistic('Participação na final',happened('starter') ? 'Titular' : happened('substitution_in') ? 'Entrou' : '—'),
       statistic('Gols registrados',nfmt.format(happened('goal')+happened('penalty_goal'))),
       statistic('Amarelos registrados',nfmt.format(happened('yellow_card'))));
     for (const r of [...rows].sort((a,b) => Number(a.minute)-Number(b.minute))) {
@@ -994,9 +1036,13 @@ function loadExtra() {
   choice.value = [...grouped.keys()].find(id => extraPortrait(id)) || choice.children[0].value;
   el('extra-title').textContent = league ? 'Jogadores do Brasileirão Série A de 2025' : 'Jogadores da final da Libertadores de 2025';
   const fixtures = new Set(rows.map(r => r.date+'|'+r.opponent)).size;
+  const finalCampaignGames = matches.filter(m => m.competition === 'Copa Libertadores' && m.season === '2025').length;
+  const finalsCovered = playerData.covered_player_matches.lib.length;
+  const coverageLine = finalsCovered && finalCampaignGames ?
+    ' '+nfmt.format(finalsCovered)+' de '+nfmt.format(finalCampaignGames)+' jogos da campanha na base '+(finalsCovered === 1 ? 'tem' : 'têm')+' fichas completas de participação.' : '';
   el('extra-scope').textContent = nfmt.format(fixtures)+' '+plural(fixtures)+' · '+nfmt.format(grouped.size)+' jogadores · '+
     nfmt.format(rows.length)+(league ? ' participações. Recorte restrito à Série A 2025.' :
-    ' eventos. Apenas Palmeiras × Flamengo, em 29/11/2025; não é a campanha completa.');
+    ' eventos. Amostra da final: Palmeiras × Flamengo em 29/11/2025.'+coverageLine);
   el('extra-method').textContent = league ?
     'Uma linha por jogo em que o atleta atuou. Minutos incluem acréscimos segundo a metodologia da fonte. Não há chutes, passes, assistências, dribles ou xG.' :
     'Uma linha por evento. Trocas têm registros de entrada e saída. Não há minutos jogados, passes, chutes ou xG. Ausência em outros jogos não significa zero.';

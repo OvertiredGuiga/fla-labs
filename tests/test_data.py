@@ -491,6 +491,42 @@ class ReleasedSnapshotTests(unittest.TestCase):
         if not path.is_file():
             self.assertEqual(self.db.execute("SELECT COUNT(*) FROM player_metrics").fetchone()[0], 0)
 
+    def test_participation_counts_and_team_denominators_are_scoped(self):
+        if not (DATA / "brazil_player_sample.csv").is_file():
+            return
+        sql = (ROOT / "examples" / "player_participation.sql").read_text(encoding="utf-8")
+        result = self.db.execute(sql).fetchall()
+        jorginho = {r["competition"]: r for r in result if r["player_id"] == "flamengo-jorginho"}
+        expected = {
+            LEAGUE: (18, 38, 38, 1, 47.37),
+            "Copa Libertadores": (1, 1, 13, 0, 100.0),
+            "FIFA Club World Cup": (4, 4, 4, 1, 100.0),
+        }
+        self.assertEqual(set(jorginho), set(expected))
+        for competition, values in expected.items():
+            with self.subTest(competition=competition):
+                self.assertEqual(
+                    tuple(jorginho[competition][col] for col in (
+                        "observed_player_games", "scope_team_games", "campaign_team_games_in_results",
+                        "has_full_campaign_player_coverage", "observed_share_in_scope_pct",
+                    )), values,
+                )
+        self.assertEqual({r["competition"] for r in result if r["player_id"] == "cbf-924966"}, {LEAGUE})
+        copa = [r for r in result if r["competition"] == CUP]
+        if (DATA / "copa_do_brasil_matches.csv").is_file():
+            self.assertEqual({r["season"]: r["campaign_team_games_in_results"] for r in copa},
+                             {2023: 10, 2024: 10, 2025: 4, 2026: 2})
+        for r in copa:
+            self.assertEqual(r["row_kind"], "no_player_data")
+            for col in ("player_id", "observed_player_games", "scope_team_games",
+                        "has_full_campaign_player_coverage", "observed_share_in_scope_pct"):
+                self.assertIsNone(r[col])
+        no_2026_players = [r for r in result if r["competition"] == LEAGUE and r["season"] == 2026]
+        self.assertEqual(len(no_2026_players), 1)
+        self.assertEqual(no_2026_players[0]["campaign_team_games_in_results"], 28)
+        self.assertEqual(no_2026_players[0]["team_calendar_coverage"], "partial")
+        self.assertIsNone(no_2026_players[0]["observed_player_games"])
+
     def test_sql_examples_execute(self):
         examples = {path.stem: path for path in (ROOT / "examples").glob("*.sql")}
         self.assertTrue({"season_summary", "recent_form", "head_to_head"} <= examples.keys())
