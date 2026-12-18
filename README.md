@@ -4,6 +4,8 @@ Resultados do Flamengo em formatos que você consegue consultar, versionar e pas
 
 **Este não é um feed ao vivo.** A base não traz chutes, xG, assistências, passes, dribles nem coordenadas da bola ou dos jogadores. A cobertura de jogadores é histórica e não representa o elenco atual nem toda a campanha da Libertadores. [365Scores e Sofascore](docs/SOURCES.md#referências-visuais-não-importadas) servem de referência; os placares das três primeiras competições vêm do OpenFootball; a Copa do Brasil usa uma [compilação separada](docs/copa-do-brasil-coverage.md).
 
+Consulte a [auditoria de fontes oficiais e dos dois provedores](docs/official-competition-sources.md) para ver quais métricas individuais foram encontradas, por competição e escopo.
+
 ## Cobertura desta versão
 
 | Competição | Temporadas | Jogos na base |
