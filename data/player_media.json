@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "players": {
+    "GERSON": {
+      "player_id": "flamengo-gerson",
+      "display_name": "Gerson",
+      "local_path": "docs/media/gerson-2016.jpg",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Gerson_Santos_da_Silva_2016.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Gerson_Santos_da_Silva_2016.jpg",
+      "license": "PD-self",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Gerson_Santos_da_Silva_2016.jpg#Licensing",
+      "attribution_required": false,
+      "photo_date": "2016-03-23",
+      "photo_context": "Jogo Fluminense x Internacional pela Primeira Liga; não é uma foto do Mundial de Clubes.",
+      "transform": "Miniatura redimensionada, sem corte adicional.",
+      "width": 218,
+      "height": 256,
+      "sha256": "37c8b201bec2cb8ecee1c68071ec7a7c28b622f61c811a8cbd55b2436ed024c6"
+    },
+    "JORGINHO": {
+      "player_id": "flamengo-jorginho",
+      "display_name": "Jorginho",
+      "local_path": "docs/media/jorginho-2023.jpg",
+      "file_url": "https://commons.wikimedia.org/wiki/File:Jorginho_2023.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Jorginho_2023.jpg",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "photo_date": "2023-10-03",
+      "photo_context": "Arsenal x RC Lens; não é uma foto do Mundial de Clubes.",
+      "transform": "Miniatura redimensionada, sem corte adicional.",
+      "width": 143,
+      "height": 256,
+      "sha256": "cda54d219beef01a1631e8440ba6aefce3d05fbd2a23955ea13182076f743658"
+    },
+    "PEDRO": {
+      "player_id": "flamengo-pedro",
+      "display_name": "Pedro",
+      "local_path": "docs/media/pedro-2025.jpg",
+      "file_url": "https://commons.wikimedia.org/wiki/File:2025-02-18_Pedro_Guilherme_Abreu_dos_Santos.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/2025-02-18_Pedro_Guilherme_Abreu_dos_Santos.jpg",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "photo_date": "2025-02-18",
+      "photo_context": "Retrato de fevereiro de 2025, fora de campo; não é uma foto do Mundial de Clubes.",
+      "transform": "Miniatura redimensionada, sem corte adicional.",
+      "width": 256,
+      "height": 225,
+      "sha256": "02569ff0fa6742837a9387ea0e8b1fbfd6c341780902f92fe56feb9289d3c416"
+    }
+  }
+}

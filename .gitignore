@@ -1,0 +1,20 @@
+# Cache, ambientes e configurações locais
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# SQLite pode ser reconstruído a partir dos arquivos versionados
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
+
+# Exportações que não fazem parte do dataset aberto
+/data/private/
+/exports/

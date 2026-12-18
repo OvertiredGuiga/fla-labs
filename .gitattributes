@@ -1,0 +1,4 @@
+# Preserve upstream bytes used in source integrity checks.
+data/raw/** -text
+docs/media/** -text
+*.sqlite binary

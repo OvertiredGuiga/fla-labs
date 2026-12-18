@@ -1,0 +1,25 @@
+{
+  "matches": {
+    "45251de59e2123f8bc4d": {
+      "appearances": "complete",
+      "cards": "observed",
+      "goals": "complete"
+    },
+    "69c254c877e947d1b268": {
+      "appearances": "complete",
+      "cards": "observed",
+      "goals": "complete"
+    },
+    "847cfa11e43c3b011563": {
+      "appearances": "complete",
+      "cards": "observed",
+      "goals": "complete"
+    },
+    "b727091a5c4fd611a93a": {
+      "appearances": "complete",
+      "cards": "observed",
+      "goals": "complete"
+    }
+  },
+  "schema_version": 1
+}
