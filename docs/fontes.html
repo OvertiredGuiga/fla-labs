@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Fontes · Fla Labs</title>
+<style>
+:root { color-scheme:dark; --bg:#101115; --surface:#17191f; --surface-2:#1c1d25; --line:#343641; --soft:#bbbcc7; --text:#f4f1f5; --pink:#ff9ba8; --warm:#ffdee2; --cool:#bed2ff; --yellow:#f3d395; --mint:#a5e0bf; --radius:16px; font-family:system-ui,sans-serif; background:var(--bg); color:var(--text) }
+* { box-sizing:border-box }
+body { margin:0; line-height:1.5 }
+[hidden] { display:none!important }
+a { color:var(--pink); text-underline-offset:.22em }
+button, select, input { font:inherit }
+button, select { min-height:44px; border:1px solid var(--line); border-radius:8px; background:var(--surface-2); color:var(--text) }
+button { cursor:pointer; padding:0 13px; font-size:.88rem }
+button:hover, select:hover { border-color:var(--soft) }
+:focus-visible { outline:2px solid var(--cool); outline-offset:3px }
+h1,h2,h3,p,dl,dd { margin:0 }
+h1 { font-size:clamp(2.05rem,5vw,3.05rem); line-height:1.05; letter-spacing:-.055em; max-width:18ch }
+h2 { font-size:1.12rem; letter-spacing:-.018em }
+h3 { font-size:1rem }
+.shell { width:min(1120px,100%); padding:0 20px; margin-inline:auto }
+.head { border-bottom:1px solid var(--line); background:#14151a }
+.headbar { min-height:62px; display:flex; gap:12px; align-items:center; justify-content:space-between }
+.brand { display:inline-flex; align-items:center; gap:9px; font-weight:720; text-decoration:none; color:var(--text) }
+.badge { color:var(--pink); background:#42232c; border:1px solid #754352; border-radius:8px; display:grid; place-items:center; padding:3px; width:31px; height:31px; font-size:.7rem; letter-spacing:-.015em }
+.head-link { font-size:.84rem }
+.skip { position:fixed; top:0; left:12px; z-index:1; background:var(--surface); padding:9px; transform:translateY(-150%) }
+.skip:focus { transform:none }
+main { padding-block:24px 45px }
+.hero { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(230px,.8fr); gap:19px; border:1px solid #48404a; border-radius:var(--radius); padding:clamp(18px,3vw,26px); background:radial-gradient(ellipse at 97% 7%,#43242c 0%,#231921 38%,#19191f 69%); }
+.hero p { max-width:56ch; color:var(--soft); font-size:.91rem; margin:10px 0 0 }
+.mode { display:inline-flex; gap:6px; align-items:center; color:var(--warm); font-size:.74rem; border:1px solid #77515b; background:#412730; border-radius:20px; padding:3px 8px; margin-bottom:11px }
+.mode::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--pink) }
+.actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px }
+.primary { display:inline-flex; align-items:center; gap:8px; font-weight:680; color:#27171a; background:var(--pink); border-color:var(--pink) }
+.primary:hover { background:#ffc0c8; color:#211419 }
+.primary svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.75 }
+.hero-aside { min-width:0; align-self:stretch; display:grid; gap:8px; align-content:center; background:#1a191e; border:1px solid #493c46; border-radius:13px; padding:14px }
+.hero-aside h2 { font-size:.86rem }
+.counts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px }
+.counts div { background:#23232b; border:1px solid var(--line); border-radius:9px; padding:5px 7px; min-width:0 }
+.counts dd { font-size:1.2rem; font-weight:700; font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
+.counts dt { color:var(--soft); font-size:.67rem }
+.hero-aside p { margin:0; font-size:.76rem }
+.status { color:var(--soft); font-size:.81rem; margin:9px 0; min-height:1.2em; overflow-wrap:anywhere }
+.error { color:var(--warm); background:#38222a; border:1px solid #945666; border-radius:8px; font-size:.85rem; padding:8px; margin:10px 0 }
+.panel { border:1px solid var(--line); background:var(--surface); border-radius:var(--radius); padding:14px; margin:10px 0; min-width:0 }
+.panel-title { display:flex; gap:9px; align-items:baseline; flex-wrap:wrap }
+.insight { color:var(--soft); font-size:.82rem; margin:4px 0 0 }
+.filters { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)) auto; gap:7px; align-items:end; margin-top:10px }
+label { display:block; color:var(--soft); font-size:.77rem; margin-bottom:4px; font-weight:650 }
+select { width:100%; padding:0 7px; font-size:.83rem }
+.filters > div { min-width:0 }
+.summary { border-top:1px solid var(--line); color:var(--soft); font-size:.79rem; margin-top:10px; padding-top:7px }
+.matchup { border-color:#5a4350; background:#1c181f }
+.match-header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px }
+.match-header label { margin:0; max-width:100%; flex:0 1 300px }
+.match-header select { margin-top:3px }
+.lanes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:7px; margin:8px 0 5px }
+.lane { padding:10px; border-radius:10px; background:#251d27; border:1px solid #4e404f }
+.lane-value { display:block; margin:3px 0; font-size:1.45rem; font-weight:690; letter-spacing:-.03em; font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
+.src { font-size:.75rem; color:var(--cool); overflow-wrap:anywhere }
+.table-area { margin-top:9px; overflow:auto }
+table { width:100%; text-align:left; border-collapse:collapse; font-size:.79rem; min-width:630px }
+caption { text-align:left; padding:4px 8px; color:var(--soft); font-size:.77rem }
+th,td { padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top }
+th { color:var(--soft); font-size:.76rem }
+td { overflow-wrap:anywhere }
+td.value { white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:650 }
+td.info { min-width:105px }
+td:last-child { width:22% }
+.source-note { display:block; color:var(--soft); margin-top:2px }
+.subgroup { border:1px solid var(--line); border-radius:10px; background:#14151b; margin:8px 0; min-width:0; }
+.subgroup summary { cursor:pointer; padding:8px 10px; font-weight:640; font-size:.85rem; overflow-wrap:anywhere }
+.subgroup .table-area { margin-top:0; padding:0 5px 4px }
+.subgroup .table-area:focus-visible { outline-offset:-2px }
+.observed { color:var(--mint) }
+.unknown { color:var(--yellow) }
+.empty { color:var(--soft); border:1px dashed var(--line); border-radius:8px; padding:9px; margin:10px 0; font-size:.84rem }
+#more { margin-top:5px }
+footer { color:var(--soft); font-size:.78rem; border-top:1px solid var(--line); padding:12px 0 6px; margin-top:15px }
+@media(max-width:900px) { .filters { grid-template-columns:repeat(3,minmax(0,1fr)) } }
+@media(max-width:630px) { .hero { grid-template-columns:minmax(0,1fr) } .hero-aside { gap:5px } .shell { padding-inline:12px } .filters { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="head">
+  <div class="shell headbar">
+    <a class="brand" href="index.html"><span class="badge" aria-hidden="true">FLA</span> Fla Labs</a>
+    <a class="head-link" href="index.html#visao-time">Voltar ao painel</a>
+  </div>
+</header>
+<main class="shell" id="conteudo">
+  <section class="hero" aria-labelledby="page-title">
+    <div>
+      <span class="mode" id="mode">Base aberta</span>
+      <h1 id="page-title">Fontes lado a lado</h1>
+      <p>Confira o que cada fonte mediu, em qual edição ou partida, sem misturar bases de cálculo ou transformar dado ausente em zero.</p>
+      <div class="actions">
+        <button type="button" class="primary" id="open-file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v4h16v-4M12 16V4m-5 5 5-5 5 5"/></svg>Abrir JSONL local</button>
+        <input type="file" accept=".jsonl,.ndjson,application/x-ndjson,text/plain" id="file" hidden>
+        <button type="button" id="reset-file">Ver exemplo público</button>
+        <button type="button" id="open-base" hidden>Voltar à base aberta</button>
+      </div>
+    </div>
+    <aside class="hero-aside" aria-labelledby="base-title">
+      <h2 id="base-title">Na base aberta</h2>
+      <dl class="counts">
+        <div><dt>Jogadores</dt><dd id="total-players">0</dd></div>
+        <div><dt>Fontes</dt><dd id="total-providers">0</dd></div>
+        <div><dt>Registros</dt><dd id="total-records">0</dd></div>
+      </dl>
+      <p>O arquivo fica em memória nesta aba. Não é enviado nem salvo pelo visualizador.</p>
+      <p><a href="SOURCES.md">Fontes, cobertura e licenças</a></p>
+    </aside>
+  </section>
+  <p class="status" id="file-status" role="status"></p>
+  <p class="error" id="file-error" role="alert" hidden></p>
+  <noscript><p class="error">Ative JavaScript para abrir o leitor local.</p></noscript>
+  <section class="panel" aria-labelledby="filter-title">
+    <div class="panel-title"><h2 id="filter-title">Filtrar observações</h2></div>
+    <div class="filters">
+      <div><label for="source">Fonte</label><select id="source"><option value="">Todas</option><option value="365scores">365Scores</option><option value="sofascore">Sofascore</option><option value="oficial">Oficial</option></select></div>
+      <div><label for="player">Jogador</label><select id="player"></select></div>
+      <div><label for="competition">Competição</label><select id="competition"></select></div>
+      <div><label for="season">Edição</label><select id="season"></select></div>
+      <div><label for="scope">Recorte</label><select id="scope"></select></div>
+      <button type="button" id="reset-filters">Limpar filtros</button>
+    </div>
+    <p class="summary" id="filter-summary" role="status"></p>
+  </section>
+  <section class="panel matchup" aria-labelledby="match-title" id="match-box">
+    <div class="match-header">
+      <h2 id="match-title">Observações lado a lado</h2>
+      <label for="match-choice" id="match-choice-label" hidden>Métrica e recorte
+        <select id="match-choice"></select>
+      </label>
+    </div>
+    <div id="match-content"></div>
+  </section>
+  <section class="panel" aria-labelledby="observations-title">
+    <h2 id="observations-title">Registros por recorte</h2>
+    <p class="insight">Valores literais da fonte, com a unidade original e o estado da verificação.</p>
+    <div id="observations"></div>
+    <button type="button" id="more" hidden>Mostrar mais registros</button>
+  </section>
+  <footer>Este leitor não combina fontes, não calcula médias nem transforma razões como 11/14 em pontuação. Links são referências e só abrem se você clicar.</footer>
+</main>
+<script src="source-reader.js"></script>
+<script src="source-examples.js"></script>
+<script src="source-open-data.js"></script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const num = new Intl.NumberFormat('pt-BR');
+const order = (a,b) => a.localeCompare(b,'pt-BR',{numeric:true,sensitivity:'base'});
+const fold = text => String(text ?? '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const raw = (row,key) => String(row[key] ?? '').trim();
+const displayValue = row => String(row.value_display ?? '');
+const provider = row => raw(row,'provider');
+const sourceKey = row => {
+  const key = fold(provider(row));
+  if (key.includes('365score')) return '365scores';
+  if (key.includes('sofascore')) return 'sofascore';
+  if (/^(fifa|cbf|conmebol)(?:$|[ /-])/.test(key)) return 'oficial';
+  return 'source:'+key;
+};
+const who = row => raw(row,'player_key') || raw(row,'player');
+const scopeOf = row => raw(row,'scope') || 'Recorte não indicado';
+const filterIDs = ['source','player','competition','season','scope'];
+const statuses = {observed:'Observado',not_displayed:'Não exibido',not_read:'Não verificado',restricted:'Restrito'};
+const emptyVal = 'Não disponível';
+let observed = [];
+let visibleLimit = 95;
+let readToken = 0;
+let currentPairs = [];
+
+function el(tag,text,klass) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = String(text);
+  if (klass) node.className = klass;
+  return node;
+}
+function link(url,text) {
+  try {
+    const parsed = new URL(url);
+    if (!['https:','http:'].includes(parsed.protocol) || !parsed.hostname || parsed.username || parsed.password) return el('span',text);
+    const a = el('a',text);
+    a.href = parsed.href;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    return a;
+  } catch { return el('span',text); }
+}
+function problem(message='') {
+  byId('file-error').textContent = message;
+  byId('file-error').hidden = !message;
+}
+function fill(id, choices, empty='Todos') {
+  const picker = byId(id);
+  const option = el('option',empty);
+  option.value = '';
+  picker.replaceChildren(option);
+  for (const [value,label] of choices) {
+    const item = el('option',label);
+    item.value = value;
+    picker.append(item);
+  }
+  picker.value = '';
+}
+function filterOptions() {
+  const people = new Map();
+  for (const row of observed) people.set(who(row),raw(row,'player'));
+  fill('player',[...people.entries()].sort((a,b) => order(a[1],b[1])),'Todos os jogadores');
+  for (const [id,label] of [['competition','Todas as competições'],['season','Todas as edições'],['scope','Todos os recortes']]) {
+    const values = [...new Set(observed.map(r => id==='scope' ? scopeOf(r) : raw(r,id)))].filter(Boolean).sort(order);
+    fill(id,values.map(value => [value,value]),label);
+  }
+  const sources = new Map([['365scores','365Scores'],['sofascore','Sofascore'],['oficial','Oficial']]);
+  for (const row of observed) if (sourceKey(row).startsWith('source:')) sources.set(sourceKey(row),provider(row));
+  fill('source',[...sources],'Todas as fontes');
+}
+function takeRows(rows,label,mode) {
+  observed = rows;
+  visibleLimit = 95;
+  byId('mode').textContent = mode === 'base' ? 'Base aberta' : mode === 'demo' ? 'Exemplo público' : 'Arquivo local · só nesta aba';
+  byId('open-base').hidden = mode === 'base';
+  byId('reset-file').hidden = mode === 'demo';
+  byId('file-status').textContent = label;
+  byId('total-players').textContent = num.format(new Set(rows.map(who)).size);
+  byId('total-providers').textContent = num.format(new Set(rows.map(provider)).size);
+  byId('total-records').textContent = num.format(rows.length);
+  problem();
+  filterOptions();
+  render();
+}
+function showDemo() {
+  ++readToken;
+  const demo = globalThis.FlaSourceExamples;
+  if (!Array.isArray(demo) || !globalThis.FlaSourceReader) {
+    takeRows([],'O leitor ou os exemplos não estão na mesma pasta deste HTML.','demo');
+    problem('Abra a pasta completa do projeto, com o HTML e os dois arquivos JavaScript.');
+    return;
+  }
+  try {
+    const safeExample = globalThis.FlaSourceReader.parseJSONL(demo.map(row => JSON.stringify(row)).join('\n'));
+    takeRows(safeExample,'Exemplo público pontual, separado da base aberta. Os dois fornecedores podem contar o mesmo lance de formas diferentes.','demo');
+  } catch {
+    takeRows([],'Exemplo público indisponível.','demo');
+    problem('Os exemplos não puderam ser validados nesta cópia.');
+  }
+}
+function showBase() {
+  ++readToken;
+  const dataset = globalThis.FlaOpenObservations;
+  if (!Array.isArray(dataset) || !globalThis.FlaSourceReader) {
+    showDemo();
+    if (observed.length) problem('Base aberta indisponível nesta cópia. O exemplo público continua separado.');
+    return;
+  }
+  try {
+    const rows = globalThis.FlaSourceReader.parseJSONL(dataset.map(row => JSON.stringify(row)).join('\n'));
+    takeRows(rows,'Resultados individuais do Fla Labs obtidos de bases abertas, conforme o recorte de cada fonte. Nenhum arquivo privado está nesta página.','base');
+  } catch {
+    showDemo();
+    if (observed.length) problem('Não foi possível validar a base aberta desta cópia.');
+  }
+}
+async function readLocal() {
+  const file = byId('file').files?.[0];
+  byId('file').value = '';
+  if (!file) return;
+  const token = ++readToken;
+  if (!globalThis.FlaSourceReader) {
+    problem('O leitor não foi carregado. Mantenha source-reader.js ao lado de fontes.html.');
+    return;
+  }
+  if (file.size > 8 * 1024 * 1024) {
+    problem('O arquivo excede 8 MB. Separe seus registros em arquivos menores.');
+    return;
+  }
+  try {
+    const text = await file.text();
+    if (token !== readToken) return;
+    const rows = globalThis.FlaSourceReader.parseJSONL(text);
+    if (!Array.isArray(rows) || !rows.length) throw Error('O arquivo não tem registros válidos.');
+    takeRows(rows,'Arquivo aberto localmente: '+file.name,'local');
+  } catch (error) {
+    if (token !== readToken) return;
+    problem(String(error?.message || 'Não foi possível abrir o arquivo.')+' A base aberta não foi alterada.');
+  }
+}
+function valuesOf(row) {
+  const value = displayValue(row);
+  if (row.status !== 'observed' || !value.trim() || /^[-–—]$/.test(value.trim())) return '';
+  return value;
+}
+function shape(value) {
+  if (/^\d+\s*\/\s*\d+$/.test(value)) return 'ratio';
+  if (/^[-+]?\d+(?:[.,]\d+)?%$/.test(value)) return 'percentage';
+  if (/^[-+]?\d+(?:[.,]\d+)?$/.test(value)) return 'number';
+  return '';
+}
+function pairCandidates(rows) {
+  const byKey = new Map();
+  for (const row of rows) {
+    const value = valuesOf(row);
+    const kind = shape(value.trim());
+    const match = raw(row,'match_id');
+    const comp = raw(row,'competition');
+    const edition = raw(row,'season');
+    const club = raw(row,'club');
+    const basis = raw(row,'basis') || raw(row,'grain');
+    const unit = raw(row,'unit');
+    const scope = raw(row,'scope');
+    // A same-match literal ratio or number can be surfaced side by side when
+    // all labels match exactly; we do not infer a common methodology.
+    // Season-level context needs an explicitly provided basis and unit.
+    if (!kind || !comp || !edition || !club || !scope || (!match && (!basis || !unit))) continue;
+    const key = JSON.stringify([who(row),comp,edition,club,scope,raw(row,'metric'),kind,match,basis,unit]);
+    if (!byKey.has(key)) byKey.set(key,new Map());
+    const grouping = byKey.get(key);
+    const p = provider(row);
+    if (!grouping.has(p)) grouping.set(p,row);
+    else if (valuesOf(grouping.get(p) || {}) !== value) grouping.set(p,null);
+  }
+  return [...byKey.entries()]
+    .map(([key,entries]) => ({key,rows:[...entries.values()].filter(Boolean)}))
+    .filter(item => item.rows.length >= 2);
+}
+function drawPair(index=0) {
+  const wrap = byId('match-content');
+  wrap.replaceChildren();
+  const pair = currentPairs[index];
+  if (!pair) {
+    wrap.append(el('p','Nenhum par neste recorte tem jogador, edição, métrica, unidade e escopo suficientes para aparecer lado a lado. Os valores continuam disponíveis abaixo.','insight'));
+    return;
+  }
+  const record = pair.rows[0];
+  const text = [raw(record,'metric'),raw(record,'player'),raw(record,'competition'),raw(record,'season'),raw(record,'club'),scopeOf(record)].filter(Boolean).join(' · ');
+  wrap.append(el('p',text,'insight'));
+  const lanes = el('div',undefined,'lanes');
+  for (const row of pair.rows) {
+    const lane = el('div',undefined,'lane');
+    lane.append(el('span',provider(row),'src'),el('strong',valuesOf(row),'lane-value'),link(raw(row,'source_url'),'Ver fonte'));
+    lanes.append(lane);
+  }
+  wrap.append(lanes,el('p','Os valores podem divergir mesmo no mesmo jogo. Preserve a metodologia e o denominador de cada fonte.','insight'));
+}
+function updatePairs(rows) {
+  currentPairs = pairCandidates(rows);
+  const picker = byId('match-choice');
+  picker.replaceChildren();
+  currentPairs.forEach((item,index) => {
+    const r = item.rows[0];
+    const option = el('option',[raw(r,'player'),raw(r,'metric'),raw(r,'competition'),raw(r,'season')].filter(Boolean).join(' · '));
+    option.value = String(index);
+    picker.append(option);
+  });
+  byId('match-choice-label').hidden = currentPairs.length < 2;
+  picker.value = '0';
+  drawPair();
+}
+function drawRecords(rows) {
+  const groups = new Map();
+  const wrapper = byId('observations');
+  wrapper.replaceChildren();
+  byId('more').hidden = rows.length <= visibleLimit;
+  if (!rows.length) {
+    wrapper.append(el('p','Nenhum registro corresponde a esses filtros.','empty'));
+    return;
+  }
+  for (const row of rows.slice(0,visibleLimit)) {
+    const key = scopeOf(row);
+    if (!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push(row);
+  }
+  let i = 0;
+  for (const [key,items] of groups.entries()) {
+    const block = el('details',undefined,'subgroup');
+    block.open = i++ < 2;
+    block.append(el('summary',key+' · '+num.format(items.length)));
+    const scroll = el('div',undefined,'table-area');
+    scroll.tabIndex = 0;
+    scroll.setAttribute('role','region');
+    scroll.setAttribute('aria-label','Tabela de observações: '+key);
+    const table = el('table');
+    table.append(el('caption','Jogador, competição, fonte e valor como exibidos.'));
+    const thead = el('thead');
+    const thRow = el('tr');
+    for (const h of ['Jogador','Competição e edição','Métrica','Valor','Fonte','Verificação e observações']) {
+      const th = el('th',h);
+      th.scope = 'col';
+      thRow.append(th);
+    }
+    thead.append(thRow);
+    table.append(thead);
+    const body = el('tbody');
+    for (const row of items) {
+      const club = raw(row,'club');
+      const person = el('td',raw(row,'player'),'info');
+      if (club) person.append(el('small',club,'source-note'));
+      const competition = el('td',[raw(row,'competition'),raw(row,'season')].filter(Boolean).join(' · ') || 'Sem indicação','info');
+      if (row.match_id) competition.append(el('small','Partida · '+raw(row,'match_id'),'source-note'));
+      const value = displayValue(row);
+      const context = el('td',undefined,'info');
+      const status = raw(row,'status');
+      context.append(el('span',statuses[status] || 'Sem indicação',status==='observed' ? 'observed' : 'unknown'));
+      if (row.notes) context.append(el('small',raw(row,'notes'),'source-note'));
+      if (row.license) {
+        const line = el('small',undefined,'source-note');
+        line.append(link(raw(row,'license_url'),raw(row,'license')));
+        if (row.attribution) line.append(el('span',' · '+raw(row,'attribution')));
+        context.append(line);
+      }
+      const src = el('td');
+      src.append(link(raw(row,'source_url'),provider(row)));
+      const tr = el('tr');
+      tr.append(person,competition,el('td',raw(row,'metric')),el('td',value.trim() ? value : emptyVal,'value'),src,context);
+      body.append(tr);
+    }
+    table.append(body);
+    scroll.append(table);
+    block.append(scroll);
+    wrapper.append(block);
+  }
+}
+function render() {
+  const active = Object.fromEntries(filterIDs.map(id => [id,byId(id).value]));
+  const rows = observed.filter(row => (!active.source || sourceKey(row) === active.source) &&
+    (!active.player || who(row) === active.player) && (!active.competition || raw(row,'competition') === active.competition) &&
+    (!active.season || raw(row,'season') === active.season) && (!active.scope || scopeOf(row) === active.scope));
+  const verified = rows.filter(row => valuesOf(row)).length;
+  byId('filter-summary').textContent = num.format(rows.length)+(rows.length===1?' registro':' registros')+
+    ' no filtro · '+num.format(verified)+(verified===1?' valor observado':' valores observados')+
+    (rows.length > visibleLimit ? ' · mostrando '+num.format(visibleLimit) : '')+'.';
+  drawRecords(rows);
+  updatePairs(rows);
+}
+byId('open-file').addEventListener('click',() => byId('file').click());
+byId('file').addEventListener('change',readLocal);
+byId('reset-file').addEventListener('click',showDemo);
+byId('open-base').addEventListener('click',showBase);
+byId('reset-filters').addEventListener('click',() => {
+  for (const id of filterIDs) byId(id).value = '';
+  visibleLimit = 95;
+  render();
+});
+byId('more').addEventListener('click',() => { visibleLimit += 95; render(); });
+byId('match-choice').addEventListener('change',() => drawPair(Number(byId('match-choice').value)));
+for (const id of filterIDs) byId(id).addEventListener('change',() => { visibleLimit = 95; render(); });
+showBase();
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@ Resultados do Flamengo em formatos que você consegue consultar, versionar e pas
 
 **Este não é um feed ao vivo.** A base não traz chutes, xG, assistências, passes, dribles nem coordenadas da bola ou dos jogadores. A cobertura de jogadores é histórica e não representa o elenco atual nem toda a campanha da Libertadores. [365Scores e Sofascore](docs/SOURCES.md#referências-visuais-não-importadas) servem de referência; os placares das três primeiras competições vêm do OpenFootball; a Copa do Brasil usa uma [compilação separada](docs/copa-do-brasil-coverage.md).
 
-Consulte a [auditoria de fontes oficiais e dos dois provedores](docs/official-competition-sources.md) para ver quais métricas individuais foram encontradas, por competição e escopo.
+Consulte a [auditoria de fontes oficiais e dos dois provedores](docs/official-competition-sources.md) para ver quais métricas individuais foram encontradas, por competição e escopo. A [consulta de fontes](docs/fontes.html) abre com **números reais da base aberta**, com origem e cobertura por recorte. Ela também tem um exemplo público pontual e pode ler um arquivo local sem upload. Os três modos ficam separados.
 
 ## Cobertura desta versão
 
@@ -35,7 +35,8 @@ Passes, assistências e chutes por jogador ainda não estão incluídos. O [rela
 | Quero… | Onde começar |
 | --- | --- |
 | Explorar os gráficos e jogos | Abra [`docs/index.html`](docs/index.html) no navegador depois de baixar o repositório. O painel funciona offline e tem as abas **Visão do time**, **Partidas**, **Jogadores** e [**Competições**](docs/competitions.md). |
-| Entregar dados a um agente | Passe [`data/matches.jsonl`](data/matches.jsonl), [`AGENTS.md`](AGENTS.md) e [o dicionário](docs/data-dictionary.md). |
+| Conferir uma fonte ou ler observações locais | Baixe e extraia o repositório; abra [`docs/fontes.html`](docs/fontes.html). Comece pelos números da base aberta ou siga [o guia de consulta e importação local](docs/consulta-de-fontes.md). |
+| Entregar dados a um agente | Use [`data/source-open-observations.jsonl`](data/source-open-observations.jsonl) para os 338 números públicos por atleta, com fonte, licença e recorte em cada linha. Para placares, use [`data/matches.jsonl`](data/matches.jsonl). Passe também [`AGENTS.md`](AGENTS.md) e [o dicionário](docs/data-dictionary.md). |
 | Usar planilha, Python ou R | Use [`data/matches.csv`](data/matches.csv) e o [CSV da Copa do Brasil](data/copa_do_brasil_matches.csv), em UTF-8. |
 | Consultar jogadores | Use [o guia de jogadores](docs/players.md), [`data/players.csv`](data/players.csv) e o [exemplo de titularidades, gols e cartões](examples/player_summary.sql). |
 | Ver os gols do Mundial de 2025 | Leia [as notas de junção e cobertura](docs/world-cup-events.md) e use [`data/world_cup_goals.csv`](data/world_cup_goals.csv). |
@@ -100,4 +101,4 @@ Projeto independente. Sem afiliação com o Flamengo, o OpenFootball, a CBF, o 3
 
 ## Licenças
 
-O código e a documentação originais do Fla Labs estão sob [MIT](LICENSE). Os calendários, placares e gols normalizados vêm de [fontes do OpenFootball sob CC0 1.0](docs/SOURCES.md#dados-que-entram-no-projeto). Os [placares da Copa do Brasil](docs/copa-do-brasil-coverage.md) e a camada individual do [Brasileirão](docs/brazil-player-coverage.md) é CC BY 4.0 e a da [final da Libertadores](docs/libertadores-sample.md) é CC BY-SA 4.0. Essas licenças se mantêm nas exportações e nos dados incorporados ao painel. Os [retratos](docs/player-media.md) têm suas permissões próprias. Links para outros sites não fazem parte do conjunto CC0; materiais dos sites vinculados mantêm seus próprios direitos e termos.
+O código e a documentação originais do Fla Labs estão sob [MIT](LICENSE). Os calendários, placares e gols normalizados vêm de [fontes do OpenFootball sob CC0 1.0](docs/SOURCES.md#dados-que-entram-no-projeto). Os [placares da Copa do Brasil](docs/copa-do-brasil-coverage.md) e a camada individual do [Brasileirão](docs/brazil-player-coverage.md) usam CC BY 4.0. A camada da [final da Libertadores](docs/libertadores-sample.md) usa CC BY-SA 4.0. Essas licenças se mantêm nas exportações e nos dados incorporados ao painel. Os [retratos](docs/player-media.md) têm suas permissões próprias. Links para outros sites não fazem parte do conjunto CC0; materiais dos sites vinculados mantêm seus próprios direitos e termos.
