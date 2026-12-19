@@ -37,6 +37,7 @@ Passes, assistências e chutes por jogador ainda não estão incluídos. O [rela
 | Quero… | Onde começar |
 | --- | --- |
 | Explorar os gráficos e jogos | Abra [`docs/index.html`](docs/index.html) no navegador depois de baixar o repositório. O painel funciona offline e tem as abas **Visão do time**, **Partidas**, **Jogadores** e [**Competições**](docs/competitions.md). |
+| Consultar o `fladata.txt` | Baixe e extraia o repositório; abra a [consulta do fladata.txt](docs/fladata/index.html) e selecione Português (Brasil). Para análise fora do painel, baixe o [ZIP com CSVs](data/fladata-snapshot-v1-csv.zip). A consulta é separada da base aberta e do leitor de arquivos privados. |
 | Conferir uma fonte ou ler observações locais | Baixe e extraia o repositório; abra [`docs/fontes.html`](docs/fontes.html). Comece pelos números da base aberta ou siga [o guia de consulta e importação local](docs/consulta-de-fontes.md). |
 | Gerar uma cópia privada com seu XLSX já carregado | Use o [gerador offline da planilha](docs/planilha-local.md). O arquivo e a saída não entram no Git. |
 | Entregar dados a um agente | Use [`data/source-open-observations.jsonl`](data/source-open-observations.jsonl) para os 338 números públicos por atleta, com fonte, licença e recorte em cada linha. Para placares, use [`data/matches.jsonl`](data/matches.jsonl). Passe também [`AGENTS.md`](AGENTS.md) e [o dicionário](docs/data-dictionary.md). |

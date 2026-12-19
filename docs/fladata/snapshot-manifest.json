@@ -1,0 +1,29 @@
+{
+  "source_file": "data/fladata.txt",
+  "git_commit": "12872da04825415a7e462dd42cf2a2fa896cd32f",
+  "git_blob": "6513be753dc805d8d8ec1b6af665cb7ede79af00",
+  "source_bytes": 22693045,
+  "records": 64782,
+  "counts": {
+    "jogo": 221,
+    "jogador": 27,
+    "painel_individual": 54256,
+    "contexto_escalacao": 5463,
+    "observacao_estreita_nao_painel": 3,
+    "amostra_partida": 84,
+    "catalogo": 4727,
+    "trecho_parcial": 1
+  },
+  "codec": "gzip+base64",
+  "parts": 5,
+  "gzip_bytes": 685427,
+  "uncompressed_bytes": 23137388,
+  "json_sha256": "a819ccba8b9003d7e43e898526c06b297ae661b61b27f820f7ea0faf50cb2546",
+  "files": [
+    "snapshot-01.js",
+    "snapshot-02.js",
+    "snapshot-03.js",
+    "snapshot-04.js",
+    "snapshot-05.js"
+  ]
+}

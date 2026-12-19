@@ -16,6 +16,10 @@ Os snapshots dos placares estão em [`data/raw/`](../data/raw/). O código e a d
 
 O [manifesto `data/sources.json`](../data/sources.json) registra competições, temporadas, contagens, versão da fonte e checksums. `source_id` liga cada linha da base ao snapshot correspondente. Somente partidas do Flamengo com placar final entram no CSV, JSONL e SQLite. “Cobertura completa” é relativa à competição e temporada identificadas, nunca a todos os jogos do clube. “Parcial” exige relatar a lacuna e não implica que os jogos faltantes foram adiados ou não ocorreram. A cobertura é checada por contagem de jogos; uma contagem que bate não comprova que todas as datas, equipes e placares foram conferidos individualmente. Para 2026, o snapshot do Brasileirão tem placar para 28 de 38 jogos do Flamengo (até 20/09); o da Libertadores tem cinco resultados de campo, dois confrontos sem placar e um resultado administrativo excluído, entre oito registros listados.
 
+## Consulta separada de fladata.txt
+
+O [visualizador de fladata.txt](fladata/index.html) usa exclusivamente o [TXT já versionado no projeto](https://github.com/OvertiredGuiga/fla-labs/blob/12872da04825415a7e462dd42cf2a2fa896cd32f/data/fladata.txt). O arquivo identifica a entrada do visualizador, mas não comprova origem anterior ou licença aberta. As licenças da base aberta e a licença MIT do código não são atribuídas a esse conjunto. O conteúdo não é incorporado ao manifesto, ao banco SQLite da base aberta nem ao visualizador de planilhas privadas.
+
 ## Referências visuais não importadas
 
 | Fonte | Exemplo público | Papel aqui |
