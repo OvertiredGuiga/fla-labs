@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Workbook · Fla Labs</title>
+<style>
+:root{color-scheme:dark;--bg:#111216;--card:#191a20;--line:#343642;--soft:#c0bdc9;--white:#f6f2f6;--pink:#ffa2ad;background:var(--bg);color:var(--white);font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box} body{margin:0} [hidden]{display:none!important}
+a{color:var(--pink);text-underline-offset:.24em} a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,.scroll:focus-visible{outline:2px solid #becfff;outline-offset:3px}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:14px;min-height:60px;font-size:.88rem} nav strong{font-size:1rem} .language{display:flex;align-items:center;gap:6px;margin-left:auto} .language select{margin:0;min-height:35px} header{border-bottom:1px solid var(--line);background:#17181e}
+.shell{width:min(1260px,100%);margin:auto;padding:0 clamp(12px,3vw,30px)} main{padding-block:22px 36px!important}
+h1,h2,p{margin:0} h1{font-size:clamp(1.9rem,4.5vw,2.9rem);letter-spacing:-.045em;line-height:1.12} h2{font-size:1rem}
+.hero{background:radial-gradient(ellipse at 100% 0,#482331,#22202a 58%,var(--card));border:1px solid #684250;border-radius:16px;padding:clamp(16px,3vw,24px)}
+.hero p{margin-top:7px;max-width:75ch;color:var(--soft);font-size:.9rem}
+.tag{display:inline-block;padding:2px 9px;margin-bottom:7px;border:1px solid #9b5a67;border-radius:20px;color:#ffe2e5;background:#422530;font-size:.74rem}
+section.panel{margin-top:13px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:13px}
+.controls{display:grid;grid-template-columns:minmax(175px,1fr) minmax(175px,2fr);gap:10px}
+.extra{margin-top:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
+label{display:block;color:var(--soft);font-size:.8rem;font-weight:650}
+select,input,button{font:inherit;color:var(--white);background:#23242c;border:1px solid #515360;border-radius:8px;min-height:41px;padding:5px 10px}
+select,input{width:100%;margin-top:3px} button:not(:disabled){cursor:pointer} button:disabled{opacity:.5}
+.summary{color:var(--soft);font-size:.84rem;margin-top:8px} .toolbar{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap} .spacer{flex:1}
+.scroll{overflow:auto;max-height:64vh;margin-top:9px} table{min-width:100%;border-collapse:collapse;font-size:.83rem} td,th{padding:6px 9px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;vertical-align:top;border-bottom:1px solid var(--line);min-width:105px;max-width:420px} th{position:sticky;top:0;background:#24252d;color:#f9dde1;z-index:1} th:first-child,td:first-child{min-width:66px;color:var(--soft)} #error{color:#ffd4d9;margin-top:12px}
+@media(max-width:600px){.controls,.extra{grid-template-columns:repeat(2,minmax(0,1fr))} .toolbar{font-size:.83rem}}
+</style>
+<header><nav class="shell" aria-label="Fla Labs"><strong>Fla Labs</strong><a aria-current="page" href="index.html" data-t="navBook">Workbook</a><a href="painel-aberto.html" data-t="navOpen">Open-data dashboard</a><a href="fontes.html" data-t="navSources">Sources</a><label class="language"><span data-t="language">Language</span> <select id="language"><option value="en">English</option><option value="pt-BR">Português (Brasil)</option></select></label></nav></header>
+<main class="shell">
+<section class="hero" aria-labelledby="main-heading">
+  <span class="tag" data-t="tag">Private copy · offline</span>
+  <h1 id="main-heading" data-t="heading">Working workbook</h1>
+  <p data-t="intro">The selected workbook is already loaded. It stays separate from the open dataset. Column names, values and source labels come from the workbook.</p>
+</section>
+<noscript><p>Enable JavaScript to see the workbook. Ative JavaScript para visualizar a planilha.</p></noscript>
+<p id="error" role="alert" hidden></p>
+<section class="panel" aria-label="Browse workbook sheets" id="app" hidden>
+  <div class="controls">
+    <label><span data-t="sheet">Sheet</span><select id="sheet"></select></label>
+    <label><span data-t="search">Search cells and related names</span><input type="search" id="search" placeholder="e.g. player, metric or round" autocomplete="off"></label>
+  </div>
+  <div class="controls extra" id="filters"></div>
+  <p class="summary" id="summary" role="status"></p>
+  <div class="scroll" id="table-region" role="region" aria-label="Workbook table" tabindex="0">
+    <table><thead id="head"></thead><tbody id="rows"></tbody></table>
+  </div>
+  <div class="toolbar">
+    <button type="button" id="prev" data-t="prev">Previous</button>
+    <span id="page"></span>
+    <button type="button" id="next" data-t="next">Next</button>
+    <span class="spacer"></span>
+    <button type="button" id="reset" data-t="reset">Clear filters</button>
+  </div>
+</section>
+</main>
+<script src="workbook-data.js"></script>
+<script>
+(() => {
+  'use strict';
+  const workbook = globalThis.FlaWorkbook;
+  const el = id => document.getElementById(id);
+  if (!workbook || !Object.keys(workbook).length) {
+    el('error').textContent = 'Could not open the data. Extract the entire folder before opening index.html. / Extraia a pasta toda antes de abrir index.html.';
+    el('error').hidden = false;
+    return;
+  }
+  let lang = 'en';
+  let fmt = new Intl.NumberFormat(lang);
+  const fold = v => String(v ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR');
+  const pageSize = 50;
+  function cell(tag, val) {
+    const node = document.createElement(tag);
+    node.textContent = val ?? '';
+    return node;
+  }
+  function option(value, label) {
+    const el = cell('option', label);
+    el.value = value;
+    return el;
+  }
+  const select = el('sheet');
+  const search = el('search');
+  const labels = {
+    en:{navBook:'Workbook',navOpen:'Open-data dashboard',navSources:'Sources',language:'Language',tag:'Private copy · offline',heading:'Working workbook',intro:'The selected workbook is already loaded. It stays separate from the open dataset. Column names, values and source labels come from the workbook.',sheet:'Sheet',search:'Search cells and related names',placeholder:'e.g. player, metric or round',prev:'Previous',next:'Next',reset:'Clear filters',row:'Row',all:'All',of:' of ',count:' rows in this sheet',app:'Browse workbook sheets',region:'Workbook table'},
+    'pt-BR':{navBook:'Planilha de trabalho',navOpen:'Painel da base aberta',navSources:'Fontes',language:'Idioma',tag:'Cópia privada · offline',heading:'Planilha de trabalho',intro:'A planilha selecionada já está carregada. A planilha e a base aberta continuam separadas. Colunas, valores e rótulos de origem são os do arquivo.',sheet:'Aba',search:'Buscar nas células e nos nomes associados',placeholder:'Ex.: atleta, métrica ou rodada',prev:'Anterior',next:'Próxima',reset:'Limpar filtros',row:'Linha',all:'Todos',of:' de ',count:' linhas nesta aba',app:'Consultar abas da planilha',region:'Tabela da planilha'}
+  };
+  const friendly = {
+    en:{Inicio:'Start',Exemplo:'Example',Jogos:'Matches',Atletas:'Players',Metricas:'Metrics',Lancamentos:'Entries',Consultas:'Lookups',Verif_Escala:'Lineup verification',Anexo_Amostras:'Annex · Samples',Anexo_Catalogo:'Annex · Catalog',Anexo_Parcial:'Annex · Partial'},
+    'pt-BR':{Inicio:'Início',Lancamentos:'Lançamentos',Metricas:'Métricas',Verif_Escala:'Verificação de escala',Anexo_Amostras:'Anexo · Amostras',Anexo_Catalogo:'Anexo · Catálogo',Anexo_Parcial:'Anexo · Parcial'}
+  };
+  const t = key => labels[lang][key];
+  const byId = (sheet, key, label) => {
+    const s = workbook[sheet];
+    const result = new Map();
+    if (!s || !s.header) return result;
+    const keyCol = s.header.indexOf(key) + 1;
+    if (!keyCol) return result;
+    for (const row of s.rows) if (row[keyCol] != null) result.set(String(row[keyCol]),label(s.header,row));
+    return result;
+  };
+  const val = (header,row,name) => {
+    const i = header.indexOf(name);
+    return i < 0 ? '' : row[i+1];
+  };
+  const athletes = byId('Atletas','atleta_id',(h,r) => val(h,r,'atleta'));
+  const metrics = byId('Metricas','metrica_id',(h,r) => val(h,r,'campo_bruto') || val(h,r,'campo_id'));
+  const games = byId('Jogos','partida_id',(h,r) => ['data_local','mandante','visitante','competicao'].map(k=>val(h,r,k)).filter(Boolean).join(' · '));
+  const lookup = {atleta_id:athletes, metrica_id:metrics, partida_id:games, partida_id_nucleo:games};
+  const filterNames = {en:{atleta_id:'Player',metrica_id:'Metric',partida_id:'Match',competicao:'Competition',ano:'Year',status:'Status',status_fonte:'Status'},'pt-BR':{atleta_id:'Atleta',metrica_id:'Métrica',partida_id:'Partida',competicao:'Competição',ano:'Ano',status:'Status',status_fonte:'Status'}};
+  let active, rows, page, columns, controls, index, timer;
+  function excelColumn(i) {
+    let code = '';
+    for (i++; i > 0; i = Math.floor((i-1)/26)) code = String.fromCharCode(65 + (i-1)%26) + code;
+    return code;
+  }
+  function draw() {
+    const start = page * pageSize;
+    const pageCount = Math.max(1,Math.ceil(rows.length / pageSize));
+    el('summary').textContent = fmt.format(rows.length) + t('of') + fmt.format(active.rows.length) + t('count');
+    el('page').textContent = fmt.format(page + 1) + ' / ' + fmt.format(pageCount);
+    el('prev').disabled = page === 0;
+    el('next').disabled = page + 1 >= pageCount;
+    const body = document.createDocumentFragment();
+    for (const r of rows.slice(start,start + pageSize)) {
+      const tr = document.createElement('tr');
+      tr.append(cell('td',r[0]));
+      r.slice(1).forEach((v,i) => {
+        const td = cell('td',v);
+        const map = lookup[columns[i]];
+        if (map && map.has(String(v))) td.title = map.get(String(v));
+        tr.append(td);
+      });
+      body.append(tr);
+    }
+    el('rows').replaceChildren(body);
+  }
+  function filter() {
+    const terms = fold(search.value).trim().split(/\s+/).filter(Boolean);
+    const values = controls.filter(([,s])=>s.value);
+    if (terms.length && !index) index=active.rows.map(r=>fold(r.slice(1).map((v,i)=>{
+      const label = lookup[columns[i]]?.get(String(v));
+      return label ? String(v) + ' ' + label : v;
+    }).join(' ')));
+    rows = active.rows.filter((r,i)=>values.every(([col,s])=>String(r[col] ?? '')===s.value) && (!terms.length || terms.every(word=>index[i].includes(word))));
+    page=0;
+    draw();
+  }
+  function openSheet() {
+    active = workbook[select.value];
+    index = null;
+    search.value = '';
+    controls = [];
+    el('filters').replaceChildren();
+    columns = Array.from({length:active.width},(_,i)=>active.header?.[i] ?? excelColumn(i));
+    const tr = document.createElement('tr');
+    for (const label of [t('row'),...columns]) {
+      const th=cell('th',label);th.scope='col';tr.append(th);
+    }
+    el('head').replaceChildren(tr);
+    for (const [key,labelText] of Object.entries(filterNames[lang])) {
+      const col=columns.indexOf(key)+1;
+      if (!col) continue;
+      const values=new Set();
+      for (const r of active.rows) if (r[col] != null && String(r[col])!=='') values.add(String(r[col]));
+      if (!values.size || values.size>350) continue;
+      const label=cell('label',labelText);
+      const s=document.createElement('select');
+      s.append(option('',t('all')));
+      const map=lookup[key];
+      const list=[...values].map(v=>[v,map?.get(v) ?? v]).sort((a,b)=>String(a[1]).localeCompare(b[1],lang,{numeric:true}));
+      for (const [v,visible] of list) s.append(option(v,visible));
+      s.addEventListener('change',filter);
+      label.append(s);
+      el('filters').append(label);
+      controls.push([col,s]);
+    }
+    filter();
+  }
+  select.addEventListener('change',openSheet);
+  search.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(filter,160);});
+  el('reset').addEventListener('click',()=>{search.value='';for(const [,s] of controls)s.value='';filter();});
+  el('prev').addEventListener('click',()=>{if(page){page--;draw();}});
+  el('next').addEventListener('click',()=>{if((page+1)*pageSize<rows.length){page++;draw();}});
+  function setLanguage() {
+    lang = Object.hasOwn(labels,el('language').value) ? el('language').value : 'en';
+    fmt = new Intl.NumberFormat(lang);
+    document.documentElement.lang = lang;
+    document.title = t('navBook') + ' · Fla Labs';
+    for (const node of document.querySelectorAll('[data-t]')) node.textContent = t(node.dataset.t);
+    search.placeholder = t('placeholder');
+    el('app').setAttribute('aria-label',t('app'));
+    el('table-region').setAttribute('aria-label',t('region'));
+    const previous = select.value || (workbook.Lancamentos ? 'Lancamentos' : Object.keys(workbook)[0]);
+    const oldSearch = search.value;
+    const oldControls = new Map((controls || []).map(([col,s])=>[col,s.value]));
+    select.replaceChildren();
+    for (const [name,s] of Object.entries(workbook))
+      select.append(option(name, (friendly[lang][name] || name) + ' · ' + fmt.format(s.rows.length)));
+    select.value = previous;
+    openSheet();
+    search.value = oldSearch;
+    for (const [col,s] of controls) if (oldControls.has(col)) s.value = oldControls.get(col);
+    filter();
+  }
+  el('language').addEventListener('change',setLanguage);
+  el('app').hidden=false;
+  setLanguage();
+})();
+</script>
+</html>

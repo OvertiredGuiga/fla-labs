@@ -1,51 +1,37 @@
 # Fla Labs
 
-Resultados do Flamengo em formatos que você consegue consultar, versionar e passar para agentes de IA. A primeira versão traz jogos concluídos de competições selecionadas, com placar, adversário, mando, resultado e fonte em cada linha. As fichas de jogadores cobrem o Brasileirão 2025, os quatro jogos do Mundial de Clubes de 2025 e a final da Libertadores de 2025, com métricas que variam por fonte. Os gráficos mostram o que a amostra permite calcular, sem estimar dados ausentes.
+[Português (Brasil)](README.pt-BR.md) · **English**
 
-**Este não é um feed ao vivo.** A base não traz chutes, xG, assistências, passes, dribles nem coordenadas da bola ou dos jogadores. A cobertura de jogadores é histórica e não representa o elenco atual nem toda a campanha da Libertadores. [365Scores e Sofascore](docs/SOURCES.md#referências-visuais-não-importadas) servem de referência; os placares das três primeiras competições vêm do OpenFootball; a Copa do Brasil usa uma [compilação separada](docs/copa-do-brasil-coverage.md).
+Fla Labs is an offline data lab for exploring Flamengo’s completed matches. Use it to compare seasons, look up opponents, or query documented player records with SQL, a spreadsheet, or an AI agent. This is a historical dataset, not a live feed or a current-squad tracker.
 
-Consulte a [auditoria de fontes oficiais e dos dois provedores](docs/official-competition-sources.md) para ver quais métricas individuais foram encontradas, por competição e escopo. A [consulta de fontes](docs/fontes.html) abre com **números reais da base aberta**, com origem e cobertura por recorte. Ela também tem um exemplo público pontual e pode ler um arquivo local sem upload. Os três modos ficam separados.
+## What’s public
 
-## Cobertura desta versão
-
-| Competição | Temporadas | Jogos na base |
+| Competition | Coverage | Matches |
 | --- | --- | ---: |
-| Brasileirão Série A | 2023, 2024 e 2025 completos no recorte; 2026 parcial (28 de 38) | 142 |
-| Copa Libertadores | 2023, 2024 e 2025 completos no recorte; 2026 parcial (5 de 8 confrontos listados) | 36 |
-| Mundial de Clubes | 2025, quatro partidas do Flamengo | 4 |
-| [Copa do Brasil](docs/copa-do-brasil-coverage.md) | 2023 a 2026; somente placares | 26 |
+| Brasileirão Série A | 2023–2025 complete within scope; 2026 partial (28 of 38) | 142 |
+| Copa Libertadores | 2023–2025 complete within scope; 2026 partial (5 of 8 listed matches) | 36 |
+| FIFA Club World Cup | All four Flamengo matches in 2025 | 4 |
+| [Copa do Brasil](docs/copa-do-brasil-coverage.md) | 2023–2026, scores only | 26 |
 | **Total** | | **208** |
 
-A lista de jogos não é a história completa do clube. Confira os detalhes dos 182 placares CC0 em [`data/sources.json`](data/sources.json) e dos 26 da Copa do Brasil em [sua nota de cobertura](docs/copa-do-brasil-coverage.md).
+Public player records are limited to the [2025 Brasileirão](docs/brazil-player-coverage.md), [2025 Libertadores final](docs/libertadores-sample.md), and [2025 Club World Cup](docs/world-cup-events.md). Coverage and metrics vary by source. The public dataset does not include individual shots, xG, assists, passes, dribbles, or tracking coordinates. Missing values are not zeros. See [how to read appearances](docs/participacoes.md), the [source audit](docs/official-competition-sources.md), and [cross-checks](docs/cross-checks.md).
 
-### Dados por jogador em 2025
+## Start here
 
-| Competição | Cobertura individual | Dados incluídos |
-| --- | --- | --- |
-| [Brasileirão](docs/brazil-player-coverage.md) | 38 jogos, 43 jogadores | Titularidade, minutos com acréscimos, gols e cartões |
-| [Libertadores](docs/libertadores-sample.md) | Final, 14 jogadores | Titulares, substituições, gol e amarelos registrados |
-| [Mundial](docs/world-cup-events.md) | 4 jogos, 24 jogadores | Titularidades, substituições, gols e cartões registrados |
-
-Veja [como ler jogos disputados (X/Y)](docs/participacoes.md), com o denominador de cada competição.
-
-Passes, assistências e chutes por jogador ainda não estão incluídos. O [relatório de cruzamento](docs/cross-checks.md) conserva valores divergentes sem tirar média nem tratar ausências como zero.
-
-## Comece por aqui
-
-| Quero… | Onde começar |
+| To | Open |
 | --- | --- |
-| Explorar os gráficos e jogos | Abra [`docs/index.html`](docs/index.html) no navegador depois de baixar o repositório. O painel funciona offline e tem as abas **Visão do time**, **Partidas**, **Jogadores** e [**Competições**](docs/competitions.md). |
-| Conferir uma fonte ou ler observações locais | Baixe e extraia o repositório; abra [`docs/fontes.html`](docs/fontes.html). Comece pelos números da base aberta ou siga [o guia de consulta e importação local](docs/consulta-de-fontes.md). |
-| Entregar dados a um agente | Use [`data/source-open-observations.jsonl`](data/source-open-observations.jsonl) para os 338 números públicos por atleta, com fonte, licença e recorte em cada linha. Para placares, use [`data/matches.jsonl`](data/matches.jsonl). Passe também [`AGENTS.md`](AGENTS.md) e [o dicionário](docs/data-dictionary.md). |
-| Usar planilha, Python ou R | Use [`data/matches.csv`](data/matches.csv) e o [CSV da Copa do Brasil](data/copa_do_brasil_matches.csv), em UTF-8. |
-| Consultar jogadores | Use [o guia de jogadores](docs/players.md), [`data/players.csv`](data/players.csv) e o [exemplo de titularidades, gols e cartões](examples/player_summary.sql). |
-| Ver os gols do Mundial de 2025 | Leia [as notas de junção e cobertura](docs/world-cup-events.md) e use [`data/world_cup_goals.csv`](data/world_cup_goals.csv). |
-| Consultar por temporada ou adversário | Gere o SQLite e rode os [exemplos SQL](examples/). |
-| Saber o que está coberto | Confira [`data/sources.json`](data/sources.json) e [as notas de origem e cobertura](docs/SOURCES.md). |
+| Explore team, match and player charts | Download the repository and open [the offline dashboard](docs/index.html). |
+| Inspect sources or load local JSONL | Open [the source browser](docs/fontes.html) or read [the local import guide](docs/consulta-de-fontes.md). Open records, public examples, and local files stay separate. |
+| Work in a spreadsheet, Python, or R | Use [match results](data/matches.csv) and [Copa do Brasil scores](data/copa_do_brasil_matches.csv). |
+| Query with an AI agent | Start with [agent guidance](AGENTS.md), the [data dictionary](docs/data-dictionary.md), [match JSONL](data/matches.jsonl), and [338 sourced public player observations](data/source-open-observations.jsonl). |
+| Query by season or opponent | Build SQLite and try [the SQL examples](examples/). |
+| Build a private copy with your own XLSX already loaded | Use the [offline workbook builder](docs/planilha-local.md). The generated copy is separate from the public dashboard. Do not commit the output or the workbook. |
 
-## Rodar localmente
+The public dashboard and technical documents are currently in Brazilian Portuguese. The private workbook viewer opens in English and offers a Brazilian Portuguese option. Data and source labels are not translated.
 
-Com Python 3 e sem instalar bibliotecas de terceiros:
+## Run locally
+
+The standard build uses Python 3 without third-party packages. The optional private workbook builder requires `openpyxl`.
 
 ```sh
 python3 scripts/build_data.py --check
@@ -53,52 +39,13 @@ python3 scripts/build_players.py --source data/raw/club-world-cup-2025-detailed.
 python3 scripts/build_sqlite.py
 python3 scripts/build_player_dossiers.py
 python3 scripts/build_dashboard.py
+python3 -m unittest discover -s tests
 ```
 
-O primeiro comando confere os placares versionados; os seguintes reconstroem a camada do Mundial, o SQLite e o painel.
+For example, after building SQLite, run `sqlite3 -header -column data/flamengo.sqlite < examples/home_away.sql`. When reporting results, include the season, competition, denominator, and coverage. Compare only like-for-like measurements. Do not infer player performance from scores or fill missing metrics with zeros. See the [player guide](docs/players.md) for adding appropriately licensed metrics.
 
-Se tiver o comando `sqlite3` instalado, rode os exemplos direto no terminal:
+## Sources and licenses
 
-```sh
-sqlite3 -header -column data/flamengo.sqlite < examples/season_summary.sql
-sqlite3 -header -column data/flamengo.sqlite < examples/recent_form.sql
-sqlite3 -header -column data/flamengo.sqlite < examples/home_away.sql
-sqlite3 -header -column data/flamengo.sqlite < examples/player_summary.sql
-sqlite3 -header -column data/flamengo.sqlite < examples/head_to_head.sql
-```
+The original code and documentation use the [MIT license](LICENSE). [OpenFootball scores and events](docs/SOURCES.md#dados-que-entram-no-projeto) use CC0 1.0. [Copa do Brasil scores](docs/copa-do-brasil-coverage.md) and [Brasileirão player data](docs/brazil-player-coverage.md) use CC BY 4.0. [Libertadores final player data](docs/libertadores-sample.md) uses CC BY-SA 4.0. [Portraits](docs/player-media.md) have their own permissions. See [source metadata](data/sources.json) and [coverage notes](docs/SOURCES.md) before using or redistributing data. No private workbook is included.
 
-Sem a ferramenta de terminal, use o SQLite que já vem com Python:
-
-```python
-from pathlib import Path
-import sqlite3
-
-query = Path("examples/season_summary.sql").read_text(encoding="utf-8")
-with sqlite3.connect("file:data/flamengo.sqlite?mode=ro", uri=True) as db:
-    db.row_factory = sqlite3.Row
-    for row in db.execute(query):
-        print(dict(row))
-```
-
-## Para usar com um agente
-
-Passe esta instrução junto com o repositório:
-
-> Leia `AGENTS.md` e o dicionário antes de consultar. Compare o aproveitamento do Flamengo como mandante e visitante no Brasileirão por temporada. Informe o número de jogos de cada grupo, a fórmula, a cobertura da amostra e os arquivos consultados. Se eu pedir xG, passes ou chutes e a métrica não existir, diga que não está disponível. Não estime usando o placar.
-
-Por exemplo, em 2025, a consulta de mando retorna **82,5% de aproveitamento nominal como mandante** (47 de 57 pontos possíveis) e **56,1% como visitante** (32 de 57), com 19 jogos em cada recorte. Juntos são 79 pontos em 38 partidas, total que bate com a [classificação oficial da CBF](https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2025). É uma comparação descritiva, não uma medida de efeito causal do mando.
-
-No SQLite, use `all_match_results` para consultar também a Copa do Brasil e `player_match_observations` para as fichas individuais das três competições cobertas. O agente pode se apoiar em `matches` para perguntas de jogo a jogo, em `season_summary` para totais e em `recent_form` para o recorte dos últimos N jogos por competição e temporada. Os pontos no Brasileirão são calculados a partir dos resultados incluídos, não copiados de uma classificação oficial. Para perguntas sobre atletas, consulte `players`, `player_appearances` e `player_events`. As tabelas históricas do Mundial e os registros do Brasileirão e da Libertadores preservam a granularidade de cada fonte. A tabela opcional `player_metrics` não contém métricas nesta versão.
-
-## Como ampliar
-
-1. Escolha uma fonte que permita o uso e a redistribuição pretendidos. Registre a licença, URL, versão e cobertura antes de incorporar os dados.
-2. Para novos placares do OpenFootball, versione uma cópia da fonte em `data/raw/`, atualize em `data/sources.json` as referências, checksums e contagens esperadas. Rode `python3 scripts/build_data.py --update-manifest` para recalcular a cobertura e gerar as saídas. Não edite só o CSV ou o JSONL.
-3. Recrie o SQLite e o painel (`python3 scripts/build_dashboard.py`), rode os testes com `python3 -m unittest discover -s tests` e confira se o painel reflete o novo recorte. Revise no diff correções de placar, duplicidades e lacunas.
-4. Para adicionar chutes, passes ou outros dados individuais, use a [importação opcional de métricas](docs/players.md#adicionar-métricas-licenciadas). Anote unidade, definição e origem de cada métrica. Se duas fontes definem xG ou desarme de forma diferente, mantenha os valores separados.
-
-Projeto independente. Sem afiliação com o Flamengo, o OpenFootball, a CBF, o 365Scores ou a Sofascore.
-
-## Licenças
-
-O código e a documentação originais do Fla Labs estão sob [MIT](LICENSE). Os calendários, placares e gols normalizados vêm de [fontes do OpenFootball sob CC0 1.0](docs/SOURCES.md#dados-que-entram-no-projeto). Os [placares da Copa do Brasil](docs/copa-do-brasil-coverage.md) e a camada individual do [Brasileirão](docs/brazil-player-coverage.md) usam CC BY 4.0. A camada da [final da Libertadores](docs/libertadores-sample.md) usa CC BY-SA 4.0. Essas licenças se mantêm nas exportações e nos dados incorporados ao painel. Os [retratos](docs/player-media.md) têm suas permissões próprias. Links para outros sites não fazem parte do conjunto CC0; materiais dos sites vinculados mantêm seus próprios direitos e termos.
+Fla Labs is independent and is not affiliated with Flamengo, OpenFootball, the CBF, 365Scores, or Sofascore.
